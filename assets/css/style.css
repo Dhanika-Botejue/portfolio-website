@@ -65,7 +65,7 @@ h1 a:hover { opacity: 1; }
 .achievements li { font-size: 0.95rem; line-height: 1.8; }
 .achievements li::before { content: '\2014\00a0'; color: #999999; }
 .cert-link { border-bottom: none; margin-left: 0.2rem; }
-.cert-link img { width: 1.15em; height: 1.15em; vertical-align: -0.22em; }
+.cert-link img { width: 1.15em; height: 1.15em; vertical-align: -0.32em; }
 .timeline { list-style: none; padding: 0; }
 .timeline li { display: flex; gap: 1.25rem; margin-bottom: 1rem; font-size: 0.95rem; line-height: 1.8; }
 .timeline-date { color: #999999; flex-shrink: 0; width: 5.5rem; font-style: italic; }
