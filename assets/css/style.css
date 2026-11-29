@@ -41,7 +41,7 @@ h1 a:hover { opacity: 1; }
 /* Home */
 .description { font-size: 0.95rem; line-height: 1.8; margin-top: 1.5rem; }
 .dash-list { list-style: none; padding: 0; margin-top: 0.4rem; margin-bottom: 1.5rem; }
-.org { font-weight: 400; border-bottom: 1.5px solid var(--c, #b8c4d6); padding: 0 0.1em 1px; white-space: nowrap; }
+.org { font-weight: 400; border-bottom: 1px solid var(--c, #b8c4d6); padding: 0 0.1em 1px; white-space: nowrap; }
 .org img { height: 1.15em; width: auto; vertical-align: -0.22em; margin-right: 0.3em; }
 
 /* Building */
