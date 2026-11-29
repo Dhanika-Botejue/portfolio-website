@@ -1,4 +1,4 @@
-# Dhanika Botejue Portfolio/Website
+# Dhanika Botejue Portfolio Website
 Portfolio website
 
 ## Credits
