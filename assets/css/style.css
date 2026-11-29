@@ -163,7 +163,7 @@ summary:hover { opacity: 0.6; }
   .nav a, .social-links > * {
     flex: 1 1 0;
     min-width: 0;
-    height: 7rem;
+    height: clamp(7rem, 26vw, 13rem);   /* grows with key width so wide screens (iPad) keep piano proportions */
     margin-top: 0;
     border-top: none;
     margin-left: -1px;
@@ -171,7 +171,7 @@ summary:hover { opacity: 0.6; }
     align-items: flex-end;
     justify-content: center;
     border-radius: 0 0 4px 4px;
-    font-size: min(0.72rem, 3vw);
+    font-size: min(0.85rem, 3vw);
     line-height: 1;
     letter-spacing: 0;
   }
