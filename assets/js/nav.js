@@ -7,7 +7,8 @@
   function isInternal(link) {
     if (!link || link.target === '_blank' || link.hasAttribute('download')) return false;
     const url = new URL(link.href, location.href);
-    return url.origin === location.origin && url.pathname.endsWith('.html');
+    return url.origin === location.origin &&
+      (url.pathname.endsWith('.html') || url.pathname.endsWith('/'));
   }
 
   function load(url) {
@@ -20,10 +21,15 @@
     return cache.get(url);
   }
 
+  // "/" and "/index.html" are the same page.
+  function pageName(url) {
+    return new URL(url, location.href).pathname.split('/').pop() || 'index.html';
+  }
+
   function setActive(url) {
-    const page = new URL(url, location.href).pathname.split('/').pop() || 'index.html';
+    const page = pageName(url);
     document.querySelectorAll('.nav a').forEach(function (a) {
-      const isActive = a.getAttribute('href') === page;
+      const isActive = pageName(a.href) === page;
       if (isActive && !a.classList.contains('active')) {
         a.classList.add('active');
         void a.offsetWidth; // restart the underline animation
