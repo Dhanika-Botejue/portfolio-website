@@ -15,7 +15,8 @@ body {
 
 .layout { display: flex; gap: 4rem; }
 .sidebar { width: 160px; flex-shrink: 0; padding-top: 0.5rem; position: sticky; top: 4rem; align-self: flex-start; }
-.content { flex: 1; min-width: 0; }
+.content { flex: 1; min-width: 0; transition: opacity 0.12s ease; }
+.content.is-leaving { opacity: 0; }
 
 .header { margin-bottom: 2rem; }
 h1 { font-size: 2.2rem; font-weight: 400; margin-bottom: 0; color: #000000; letter-spacing: 0.02em; }
@@ -40,6 +41,8 @@ h1 a:hover { opacity: 1; }
 /* Home */
 .description { font-size: 0.95rem; line-height: 1.8; margin-top: 1.5rem; }
 .dash-list { list-style: none; padding: 0; margin-top: 0.4rem; margin-bottom: 1.5rem; }
+.org { font-weight: 400; border-bottom: 1px solid #b8c4d6; padding: 0 0.1em 1px; white-space: nowrap; }
+.org img { height: 1.15em; width: auto; vertical-align: -0.22em; margin-right: 0.3em; }
 
 /* Building */
 .project-list { list-style: none; padding: 0; counter-reset: projects; }
