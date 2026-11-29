@@ -34,8 +34,27 @@
   function getCtx() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
-    ctx = ctx || new AudioCtx();
+    if (!ctx) {
+      // iPhones mute Web Audio when the silent switch is on; asking for
+      // "playback" lets the keyboard be heard anyway (Safari 16.4+).
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+      ctx = new AudioCtx();
+    }
     return ctx;
+  }
+
+  // Phones only allow audio to start from a finished tap (finger lifted),
+  // not from touching down. So the first time, unlock on pointerup by
+  // resuming the context and playing a silent blip.
+  let unlocked = false;
+  function unlock() {
+    if (unlocked || !getCtx()) return;
+    unlocked = true;
+    ctx.resume();
+    const blip = ctx.createBufferSource();
+    blip.buffer = ctx.createBuffer(1, 1, 22050);
+    blip.connect(ctx.destination);
+    blip.start(0);
   }
 
   // Start downloading the recordings the first time someone comes near
@@ -56,7 +75,7 @@
 
   function play(note) {
     if (!getCtx()) return;
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state !== 'running') ctx.resume();
     loadSamples();
     const pick = SAMPLE_FOR[note];
     const buf = pick && buffers[pick[0]];
@@ -133,20 +152,31 @@
     sidebar.addEventListener(type, loadSamples, { once: true, passive: true });
   });
 
+  // A note pressed before audio was allowed waits for the finger to lift.
+  let pending = null;
+
+  function noteFor(target) {
+    const black = target.closest('.black-key');
+    if (black) return { el: black, note: black.dataset.note, flash: true };
+    const white = target.closest('[data-note]');
+    if (white) return { el: white, note: white.dataset.note, flash: white.classList.contains('blank-key') };
+    return null;
+  }
+
   sidebar.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
-    const black = e.target.closest('.black-key');
-    if (black) {
-      play(black.dataset.note);
-      pressVisual(black);
-      return;
-    }
-    const white = e.target.closest('[data-note]');
-    if (white) {
-      play(white.dataset.note);
-      if (white.classList.contains('blank-key')) pressVisual(white);
-    }
+    const hit = noteFor(e.target);
+    if (!hit) return;
+    if (hit.flash) pressVisual(hit.el);
+    if (getCtx() && ctx.state === 'running') play(hit.note);
+    else pending = hit.note;
   });
+
+  document.addEventListener('pointerup', function () {
+    unlock();
+    if (pending) { play(pending); pending = null; }
+  });
+  document.addEventListener('touchend', unlock, { passive: true });
 
   // black keys only make sound; they must not trigger the link they sit inside
   sidebar.addEventListener('click', function (e) {
